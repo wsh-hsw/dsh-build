@@ -105,7 +105,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: ${{ env.PRIMARY_NODE_VERSION }}
-          cache: pnpm
+          cache: ${{ github.event.repository.private && 'pnpm' || '' }}
+          package-manager-cache: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -145,7 +146,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: ${{ env.PRIMARY_NODE_VERSION }}
-          cache: pnpm
+          cache: ${{ github.event.repository.private && 'pnpm' || '' }}
+          package-manager-cache: false
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -188,6 +190,7 @@ jobs:
           sudo ldconfig
 
       - name: Cache Rust and Tauri output
+        if: ${{ github.event.repository.private }}
         uses: actions/cache@v4
         with:
           path: |
