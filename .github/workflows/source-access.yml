@@ -27,6 +27,13 @@ jobs:
             echo '::error::Configure SOURCE_REPO_SSH_KEY or SOURCE_REPO_TOKEN in this repository first.'
             exit 1
           fi
+          if [ -n "$SOURCE_SSH_KEY" ]; then
+            key_file="$(mktemp)"
+            trap 'rm -f "$key_file"' EXIT
+            printf '%s\n' "$SOURCE_SSH_KEY" > "$key_file"
+            echo 'Configured source key public fingerprint:'
+            ssh-keygen -y -f "$key_file" | ssh-keygen -lf -
+          fi
 
       - uses: actions/checkout@v6
         with:
