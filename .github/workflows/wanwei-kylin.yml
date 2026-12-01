@@ -108,6 +108,7 @@ jobs:
           git status --porcelain
 
       - uses: actions/cache@v4
+        if: ${{ github.event.repository.private }}
         with:
           path: |
             ~/.cargo/registry
